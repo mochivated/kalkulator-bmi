@@ -31,6 +31,25 @@ if (!is_numeric($tinggi) || $tinggi < 100 || $tinggi > 250) {
 
 if ($errors) {
     http_response_code(422);
+} else {
+    $tinggiMeter = $tinggi / 100;
+
+    // Dibulatkan sebelum dicek supaya angka yang tampil selalu cocok dengan kategorinya.
+    $bmi = round($berat / ($tinggiMeter * $tinggiMeter), 1);
+
+    if ($bmi < 18.5) {
+        $kategori = "Kurus";
+        $saran = "Tambah porsi makan bergizi secara bertahap. Kalau berat badan turun tanpa sebab yang jelas, periksa ke dokter.";
+    } elseif ($bmi < 25) {
+        $kategori = "Normal";
+        $saran = "Pertahankan pola makanmu dan tetap rutin bergerak.";
+    } elseif ($bmi < 30) {
+        $kategori = "Berat badan berlebih";
+        $saran = "Kurangi minuman manis dan gorengan, lalu tambah waktu bergerak setiap hari.";
+    } else {
+        $kategori = "Obesitas";
+        $saran = "Konsultasikan dengan dokter atau puskesmas sebelum memulai program diet.";
+    }
 }
 ?>
 <!doctype html>
@@ -57,10 +76,15 @@ if ($errors) {
                     <?php endforeach; ?>
                 </ul>
             <?php else: ?>
-                <h1>Data diterima</h1>
-                <p>Nama: <?= htmlspecialchars($nama, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></p>
-                <p>Berat: <?= htmlspecialchars($berat, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?> kg</p>
-                <p>Tinggi: <?= htmlspecialchars($tinggi, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?> cm</p>
+                <h1>Hasil BMI <?= htmlspecialchars($nama, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></h1>
+                <p><?= number_format($bmi, 1, ",", ".") ?></p>
+                <p>Kategori: <strong><?= $kategori ?></strong></p>
+
+                <label for="skala">Posisi BMI pada skala 15 sampai 40</label>
+                <meter id="skala" min="15" max="40" low="18.5" high="24.9" optimum="22" value="<?= $bmi ?>"></meter>
+
+                <h2>Saran</h2>
+                <p><?= $saran ?></p>
                 <p>Data hanya ditampilkan, tidak disimpan permanen.</p>
             <?php endif; ?>
             <a href="index.php">Kembali ke form</a>
