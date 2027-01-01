@@ -64,6 +64,10 @@ if ($errors) {
 <body>
     <header>
         <a href="index.php">Kalkulator BMI</a>
+        <nav>
+            <a href="index.php#kategori">Kategori</a>
+            <a href="index.php#tips">Tips sehat</a>
+        </nav>
     </header>
 
     <main>
