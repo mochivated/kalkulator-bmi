@@ -59,11 +59,12 @@ if ($errors) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Hasil Kalkulator BMI</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
-        <a href="index.php">Kalkulator BMI</a>
+        <a class="judul-situs" href="index.php">Kalkulator BMI</a>
         <nav>
             <a href="index.php#kategori">Kategori</a>
             <a href="index.php#tips">Tips sehat</a>
@@ -71,7 +72,7 @@ if ($errors) {
     </header>
 
     <main>
-        <section>
+        <section class="hasil">
             <?php if ($errors): ?>
                 <h1>Periksa kembali isian</h1>
                 <ul>
@@ -81,7 +82,7 @@ if ($errors) {
                 </ul>
             <?php else: ?>
                 <h1>Hasil BMI <?= htmlspecialchars($nama, ENT_QUOTES | ENT_SUBSTITUTE, "UTF-8") ?></h1>
-                <p><?= number_format($bmi, 1, ",", ".") ?></p>
+                <p class="angka angka-besar"><?= number_format($bmi, 1, ",", ".") ?></p>
                 <p>Kategori: <strong><?= $kategori ?></strong></p>
 
                 <label for="skala">Posisi BMI pada skala 15 sampai 40</label>

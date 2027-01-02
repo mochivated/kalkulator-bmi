@@ -5,11 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Kalkulator BMI dan Tips Hidup Sehat</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <header>
-        <a href="index.php">Kalkulator BMI</a>
+        <a class="judul-situs" href="index.php">Kalkulator BMI</a>
         <nav>
             <a href="#kategori">Kategori</a>
             <a href="#tips">Tips sehat</a>
@@ -17,7 +18,7 @@
     </header>
 
     <main>
-        <section>
+        <section class="dua-kolom">
             <div>
                 <h1>Berat badanmu sudah ideal?</h1>
                 <p>BMI (Body Mass Index) membandingkan berat badan dengan tinggi badan.</p>
@@ -72,21 +73,21 @@
 
         <section id="tips">
             <h2>Tips hidup sehat</h2>
-            <ul>
+            <ul class="tips">
                 <li>
-                    <strong>150 menit</strong>
+                    <strong class="angka">150 menit</strong>
                     Bergerak aktif setiap minggu, minimal. Jalan cepat 30 menit selama 5 hari sudah cukup.
                 </li>
                 <li>
-                    <strong>400 gram</strong>
+                    <strong class="angka">400 gram</strong>
                     Makan buah dan sayur setiap hari, minimal sebanyak ini.
                 </li>
                 <li>
-                    <strong>5 gram</strong>
+                    <strong class="angka">5 gram</strong>
                     Batas garam per hari. Usahakan kurang dari ini, termasuk garam dari mi instan dan camilan.
                 </li>
                 <li>
-                    <strong>7 jam</strong>
+                    <strong class="angka">7 jam</strong>
                     Tidur setiap malam, minimal, untuk usia 18 sampai 60 tahun.
                 </li>
             </ul>
